@@ -1,0 +1,30 @@
+{% extends 'base/base.html' %}
+{% block content %}
+<h2>Jobs Based on Your Skills</h2>
+{% if jobs %}
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Required Skills</th>
+            <th>Action</th>
+        </tr>
+        {% for job in jobs %}
+        <tr>
+            <td>{{ job.title }}</td>
+            <td>{{ job.category }}</td>
+            <td>
+                {% for skill in job.skill_set.all %}
+                    {{ skill.name }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </td>
+            <td>
+                <a href="{% url 'applyJob' job.id %}" class="btn">Apply</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No jobs found matching your skills.</p>
+{% endif %}
+{% endblock %}

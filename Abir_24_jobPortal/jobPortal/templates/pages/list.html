@@ -1,0 +1,31 @@
+{% extends 'base/base.html' %}
+{% block content %}
+<h2>Applicant List</h2>
+{% if Apply %}
+    <table>
+        <tr>
+            <th>Applicant Name</th>
+            <th>Job Title</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        {% for apply in Apply %}
+        <tr>
+            <td>{{ apply.applicant.name }}</td>
+            <td>{{ apply.job.title }}</td>
+            <td>{{ apply.status }}</td>
+            <td>
+                {% if apply.status == "Pending" %}
+                    <a href="{% url 'shortListPage' apply.id %}" class="btn">Shortlist</a>
+                    <a href="{% url 'rejectPage' apply.id %}" class="btn">Reject</a>
+                {% else %}
+                    {{ apply.status }}
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No applicants found.</p>
+{% endif %}
+{% endblock %}
